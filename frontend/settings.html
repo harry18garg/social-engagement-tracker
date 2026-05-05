@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Engagement Tracker — Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <nav class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">SE</div>
+        <h1 class="text-lg font-semibold">Social Engagement Tracker</h1>
+      </div>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/" class="px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100">Dashboard</a>
+        <a href="/insights" class="px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100">AI Insights</a>
+        <a href="/settings" class="px-3 py-2 rounded-md bg-indigo-50 text-indigo-700 font-medium">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-6 py-8">
+    <header class="mb-6">
+      <h2 class="text-2xl font-bold">Configure platforms</h2>
+      <p class="text-slate-500 text-sm">
+        Add the social handles and API credentials you want to track. Existing keys
+        are masked — leave them blank to keep the saved value. The prototype falls
+        back to mock data for any platform without credentials, so you can demo the
+        UI immediately.
+      </p>
+    </header>
+
+    <form id="settings-form" class="space-y-6">
+      <!-- Meta -->
+      <section class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-semibold">Meta (Facebook + Instagram)</h3>
+            <p class="text-xs text-slate-500">Graph API v20.0. Requires a Meta Business app with pages_read_engagement scope.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" name="meta.enabled" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-200 peer-checked:bg-indigo-600 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Facebook Page ID</span>
+            <input name="meta.page_id" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="e.g. 1234567890" />
+          </label>
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Instagram Business Account ID</span>
+            <input name="meta.ig_business_id" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="optional" />
+          </label>
+          <label class="text-sm md:col-span-2">
+            <span class="block text-slate-600 mb-1">Page access token</span>
+            <input type="password" name="meta.access_token" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-mono" placeholder="EAAB…" />
+          </label>
+        </div>
+      </section>
+
+      <!-- YouTube -->
+      <section class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-semibold">YouTube</h3>
+            <p class="text-xs text-slate-500">YouTube Data API v3 — free with daily quota.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" name="youtube.enabled" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-200 peer-checked:bg-indigo-600 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Channel ID</span>
+            <input name="youtube.channel_id" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="UC…" />
+          </label>
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">API key</span>
+            <input type="password" name="youtube.api_key" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-mono" placeholder="AIza…" />
+          </label>
+        </div>
+        <div class="mt-3 flex items-center gap-3">
+          <button type="button" data-test-platform="youtube" class="px-3 py-1.5 rounded-md border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-medium hover:bg-indigo-100">Test connection</button>
+          <p data-test-result="youtube" class="text-xs text-slate-500"></p>
+        </div>
+      </section>
+
+      <!-- LinkedIn -->
+      <section class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-semibold">LinkedIn</h3>
+            <p class="text-xs text-slate-500">Marketing API. Requires LinkedIn Partner approval.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" name="linkedin.enabled" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-200 peer-checked:bg-indigo-600 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Organization URN</span>
+            <input name="linkedin.organization_urn" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="urn:li:organization:…" />
+          </label>
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Access token</span>
+            <input type="password" name="linkedin.access_token" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-mono" />
+          </label>
+        </div>
+      </section>
+
+      <!-- X / Twitter -->
+      <section class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-semibold">X (Twitter)</h3>
+            <p class="text-xs text-slate-500">X API v2. Most engagement data requires a paid tier.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" name="x.enabled" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-200 peer-checked:bg-indigo-600 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Handle</span>
+            <input name="x.handle" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="@yourbrand" />
+          </label>
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Bearer token</span>
+            <input type="password" name="x.bearer_token" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-mono" />
+          </label>
+        </div>
+      </section>
+
+      <!-- AI -->
+      <section class="bg-white rounded-xl border border-slate-200 p-5">
+        <h3 class="font-semibold mb-1">AI provider</h3>
+        <p class="text-xs text-slate-500 mb-4">Drives sentiment, narrative insights, and the conversational Q&amp;A. Leave on <code>mock</code> to use the built-in heuristics.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Provider</span>
+            <select name="ai.provider" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm">
+              <option value="mock">Mock (built-in)</option>
+              <option value="openai">OpenAI</option>
+              <option value="azure_openai">Azure OpenAI</option>
+            </select>
+          </label>
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">Model</span>
+            <input name="ai.model" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="gpt-4o-mini" />
+          </label>
+          <label class="text-sm">
+            <span class="block text-slate-600 mb-1">API key</span>
+            <input type="password" name="ai.api_key" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm font-mono" />
+          </label>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between">
+        <p id="status" class="text-sm text-slate-500"></p>
+        <button type="submit" class="px-5 py-2 rounded-md bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-500">Save settings</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="/static/settings.js"></script>
+</body>
+</html>

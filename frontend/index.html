@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Engagement Tracker — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <nav class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">SE</div>
+        <h1 class="text-lg font-semibold">Social Engagement Tracker</h1>
+      </div>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/" class="px-3 py-2 rounded-md bg-indigo-50 text-indigo-700 font-medium">Dashboard</a>
+        <a href="/insights" class="px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100">AI Insights</a>
+        <a href="/settings" class="px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <header class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold">Engagement Overview</h2>
+        <p class="text-slate-500 text-sm" id="generated-at">Loading…</p>
+      </div>
+      <button id="refresh-btn" class="px-4 py-2 rounded-md bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-500">Refresh</button>
+    </header>
+
+    <section id="kpi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5">
+        <h3 class="font-semibold mb-1">Engagement (last 14 days)</h3>
+        <p id="trend-note" class="text-xs text-slate-500 mb-3">Daily activity is calculated from snapshots of cumulative totals.</p>
+        <canvas id="trend-chart" height="120"></canvas>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <h3 class="font-semibold mb-4">Channel mix</h3>
+        <canvas id="mix-chart" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200 p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold">Top performing posts</h3>
+        <a href="/insights" class="text-sm text-indigo-600 hover:underline">Open AI insights →</a>
+      </div>
+      <div id="top-posts" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200 p-5 mt-8">
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+        <div>
+          <h3 class="font-semibold">Post engagement explorer</h3>
+          <p class="text-xs text-slate-500">Pick any post to see its detailed metrics.</p>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+          <label for="platform-filter" class="text-slate-600">Platform:</label>
+          <select id="platform-filter" class="border border-slate-300 rounded-md px-2 py-1.5 text-sm"></select>
+          <select id="post-picker" class="border border-slate-300 rounded-md px-2 py-1.5 text-sm min-w-[260px]"></select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1">
+          <div id="post-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+        <div class="lg:col-span-2">
+          <div id="post-detail" class="border border-slate-200 rounded-lg p-5">
+            <p class="text-sm text-slate-500">Select a post to see engagement details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

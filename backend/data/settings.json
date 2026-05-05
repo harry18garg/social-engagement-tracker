@@ -1,0 +1,31 @@
+{
+  "platforms": {
+    "meta": {
+      "enabled": false,
+      "page_id": "",
+      "ig_business_id": "",
+      "access_token": ""
+    },
+    "youtube": {
+      "enabled": true,
+      "channel_id": "@IETLaduBhai",
+      "api_key": "AIzaSyCgmLKukNtQMRhc3nMleuK9tkCIfjtYgfw"
+    },
+    "linkedin": {
+      "enabled": false,
+      "organization_urn": "",
+      "access_token": ""
+    },
+    "x": {
+      "enabled": false,
+      "handle": "",
+      "bearer_token": ""
+    }
+  },
+  "ai": {
+    "provider": "mock",
+    "model": "gpt-4o-mini",
+    "api_key": ""
+  },
+  "refresh_minutes": 60
+}

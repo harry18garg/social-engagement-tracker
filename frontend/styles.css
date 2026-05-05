@@ -1,0 +1,42 @@
+/* Lightweight overrides on top of Tailwind. */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.kpi-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  transition: transform 0.15s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); }
+
+.delta-up { color: #16a34a; }
+.delta-down { color: #dc2626; }
+
+.chat-bubble-user {
+  background: #eef2ff;
+  border-radius: 12px 12px 0 12px;
+}
+.chat-bubble-assistant {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px 12px 12px 0;
+}
+
+.platform-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.platform-meta_facebook { background: #dbeafe; color: #1e40af; }
+.platform-meta_instagram { background: #fce7f3; color: #9d174d; }
+.platform-youtube { background: #fee2e2; color: #b91c1c; }
+.platform-linkedin { background: #cffafe; color: #155e75; }
+.platform-x { background: #e2e8f0; color: #1e293b; }
+
+.sentiment-positive { color: #16a34a; }
+.sentiment-neutral { color: #64748b; }
+.sentiment-negative { color: #dc2626; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Engagement Tracker — AI Insights</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <nav class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">SE</div>
+        <h1 class="text-lg font-semibold">Social Engagement Tracker</h1>
+      </div>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="/" class="px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100">Dashboard</a>
+        <a href="/insights" class="px-3 py-2 rounded-md bg-indigo-50 text-indigo-700 font-medium">AI Insights</a>
+        <a href="/settings" class="px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100">Settings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 space-y-6">
+    <section class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-xl p-6 shadow-lg">
+      <p class="text-xs uppercase tracking-wider opacity-80 mb-2">AI summary</p>
+      <h2 id="headline" class="text-2xl font-bold mb-4">Generating insights…</h2>
+      <ul id="bullets" class="space-y-2 text-sm opacity-95"></ul>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200 p-5">
+      <h3 class="font-semibold mb-3">Recommended actions</h3>
+      <ul id="actions" class="space-y-2 text-sm"></ul>
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200 p-5">
+      <h3 class="font-semibold mb-3">Ask anything about your data</h3>
+      <p class="text-xs text-slate-500 mb-4">Try: <em>"What's our top post this week?"</em> · <em>"Any negative feedback?"</em> · <em>"How is YouTube performing?"</em></p>
+      <div id="chat-log" class="space-y-3 mb-4 max-h-96 overflow-y-auto"></div>
+      <form id="chat-form" class="flex gap-2">
+        <input id="chat-input" type="text" class="flex-1 border border-slate-300 rounded-md px-3 py-2 text-sm" placeholder="Ask a question…" />
+        <button type="submit" class="px-4 py-2 rounded-md bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-500">Ask</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/insights.js"></script>
+</body>
+</html>
